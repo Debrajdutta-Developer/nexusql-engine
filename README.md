@@ -1,5 +1,15 @@
 # NexusQL Engine
 
+NexusQL Engine is an educational Java 21 relational-engine prototype. It contains a hand-written lexer/parser and experimental page, cache, execution, and query-planning components. The current parser accepts a limited statement subset; this is not a production SQL database.
+
+## Scope and limitations
+
+- The parser currently dispatches only implemented SELECT and INSERT paths; token constants for other SQL statements do not mean those statements are implemented.
+- The code does not implement a durable, fsynced write-ahead log or verified crash recovery. Do not rely on former durability claims.
+- There is no production database compatibility or concurrency guarantee. Validate each operator and storage path against source and tests.
+- Do not use this prototype for important data.
+
+
 NexusQL Engine is a zero-dependency, single-node relational database storage and execution engine written in Java 21. Designed for systems engineers and database architects, it implements core database subsystems from scratch without third-party libraries, including a custom SQL parser, a cost-based optimizer (CBO) using column histograms, a slotted-page binary storage manager, a lock-free page cache, Multi-Version Concurrency Control (MVCC), a vectorized Volcano-style execution engine, and a crash-recovery Write-Ahead Log (WAL).
 
 ## Architecture
